@@ -1,0 +1,27 @@
+.venv/
+.venv-*/
+__pycache__/
+*.py[cod]
+
+# data latih dan foto lapangan tidak diunggah (ukuran, lisensi, privasi)
+stroberi/dataset/*
+!stroberi/dataset/.gitkeep
+stroberi/field_test/*
+!stroberi/field_test/.gitkeep
+
+# hasil uji lokal
+hasil_uji*.csv
+hasil_cm*.png
+
+# model Keras besar tidak dibutuhkan aplikasi (yang dipakai: .tflite, labels.json, calibration.json)
+*.keras
+.ipynb_checkpoints/
+hasil_*.csv
+hasil_*.png
+hasil_lapangan/
+stroberi/output/.work-*/
+stroberi/output/*/*.csv
+stroberi/output/*/*.png
+*.weights.h5
+.env
+.ruff_cache/
