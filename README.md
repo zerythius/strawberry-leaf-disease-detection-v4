@@ -1,8 +1,16 @@
-# Skrining penyakit dan gangguan stroberi
+# BerryScan · Skrining kondisi tanaman stroberi
 
 MobileNetV2 mengklasifikasikan satu foto daun, bunga, atau buah. Aplikasi Streamlit dan skrip offline memakai TFLite serta modul bersama `inferensi.py`. Hasil merupakan petunjuk awal. Beberapa penyebab dapat menghasilkan gejala serupa.
 
-**Status paket** — Model yang sudah dilatih dalam arsip hanya `run_5kelas_v2` untuk daun. Model sembilan kelas dihasilkan setelah notebook dijalankan dengan foto asli. Jangan mengganti label model lama untuk menambah kelas.
+Aplikasi memakai `run_9kelas_v4` dengan ambang penerimaan 80,01%. Buka **Panduan** untuk cara memotret atau **Pustaka** untuk mengenali gejala. **Riwayat** menyimpan maksimal 10 pemeriksaan di tab dan hilang saat halaman dimuat ulang. Foto unggahan diproses di server Streamlit. Aplikasi tidak menuliskannya ke disk.
+
+## Streamlit Community Cloud
+
+1. Di [Streamlit Community Cloud](https://share.streamlit.io/), buat aplikasi dari repositori `zerythius/strawberry-leaf-disease-detection-v4`.
+2. Pilih cabang `main`, berkas utama `app.py` dan Python 3.12 pada pengaturan lanjutan. Aplikasi tidak memerlukan secrets.
+3. Setelah aplikasi terbuka, pilih contoh paling kiri untuk melihat hasil antraknosa dan contoh paling kanan untuk memeriksa alur foto ulang.
+
+Model, label, dan kalibrasi sudah disertakan. Foto contoh berasal dari kolase audit [dataset penelitian](https://www.kaggle.com/datasets/nizier193/strawberry-disease-classification). Contoh hanya untuk demonstrasi fungsi. Ilustrasi dekoratif di beranda dibuat dengan AI dan tidak digunakan sebagai data latih.
 
 ## Struktur dan urutan kelas
 
@@ -12,7 +20,8 @@ strawberry-leaf-disease-detection/
 ├── inferensi.py
 ├── uji_lapangan.py
 ├── model_stroberi_mobilenetv2_v4.ipynb
-├── requirements.txt
+├── requirements.txt          (aplikasi web)
+├── requirements-train.txt    (pelatihan dan uji lapangan)
 └── stroberi/
     ├── dataset/
     │   ├── healthy/
@@ -29,11 +38,11 @@ strawberry-leaf-disease-detection/
     └── output/
         ├── run_5kelas_v2/
         └── run_9kelas_v4/        (hasil pelatihan)
-            ├── model_stroberi.keras
+            ├── model_stroberi.keras   (lokal)
             ├── model_stroberi.tflite
             ├── labels.json
             ├── calibration.json
-            └── model_card.md
+            └── model_card.md          (lokal)
 ```
 
 Urutan di atas menentukan indeks softmax, dimulai dari 0. Sembilan kelas utama meliputi sehat, bercak bersudut, antraknosa buah, hawar bunga, kekurangan kalsium, kapang abu-abu, gosong daun, bercak daun dan embun tepung buah. Embun tepung **daun** pada model lama adalah kategori lain.
@@ -57,6 +66,8 @@ Di Linux atau WSL2, ganti dua baris pertama dengan `python3 -m venv .venv` lalu 
 Prioritas paket lengkap adalah `run_9kelas_v4`, `run_v4`, lalu `run_5kelas_v2`. Paket baru harus memuat TFLite, label dan kalibrasi dari run yang sama. Paket lama tanpa kalibrasi memakai T=1 dan ambang 0,60. Perhatikan nama run di layar. Inferensi memakai RGB setelah koreksi EXIF, resize bilinear Pillow, float32 [1,224,224,3] pada 0–255. Normalisasi ke [-1,1] ada di model. Softmax [1,K] dikalibrasi dengan softmax(log(p)/T). Skor di bawah ambang mendapat status tidak yakin. Prediksi negatif di atas ambang ditolak.
 
 ## Melatih model
+
+Untuk pelatihan atau uji lapangan, gunakan lingkungan Python tersendiri dan pasang dependensi dengan `python -m pip install -r requirements-train.txt`. Untuk menguji aplikasi saja, jalankan `python -m unittest discover -s tests -v` di lingkungan web.
 
 1. Masukkan foto satu sumber ke folder sesuai kelas. Pisahkan foto lapangan independen sejak awal. Usahakan ada contoh sehat setiap organ dan variasi latar dalam tiap kelas. Hindari satu sesi atau tanaman muncul di beberapa set.
 2. Di VS Code buka notebook dengan kernel .venv. Di Colab pilih runtime GPU, taruh `inferensi.py` dan `stroberi/dataset` di MyDrive. Bila berada di subfolder, sesuaikan PROJECT pada sel pertama. Colab menyalin dataset ke ruang lokal baru tiap kali sel pertama dijalankan. Sediakan ruang disk yang cukup. Bobot ImageNet membutuhkan internet saat unduhan pertama.

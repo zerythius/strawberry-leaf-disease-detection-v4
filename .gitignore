@@ -25,3 +25,4 @@ stroberi/output/*/*.png
 *.weights.h5
 .env
 .ruff_cache/
+.streamlit/secrets.toml

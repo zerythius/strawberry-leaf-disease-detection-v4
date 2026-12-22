@@ -1,0 +1,20 @@
+{
+  "temperature": 0.5600087136823385,
+  "threshold": 0.800092717737697,
+  "labels": [
+    "healthy",
+    "angular_leafspot",
+    "anthracnose_fruit_rot",
+    "blossom_blight",
+    "calciumdeficiency",
+    "gray_mold",
+    "leaf_scorch",
+    "leaf_spot",
+    "powdery_mildew_fruit"
+  ],
+  "target_met": true,
+  "coverage": 0.8911671924290221,
+  "accuracy_confident": 0.9716814159292035,
+  "nll_before": 0.3030936951848718,
+  "nll_after": 0.2083668302751585
+}

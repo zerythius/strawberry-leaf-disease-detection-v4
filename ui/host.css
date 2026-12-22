@@ -1,0 +1,6 @@
+html,body,.stApp,[data-testid="stAppViewContainer"],[data-testid="stMain"] {background:#f9faf7!important}
+[data-testid="stHeader"],[data-testid="stToolbar"],#MainMenu,[data-testid="stDecoration"],[data-testid="stStatusWidget"],[data-testid="stAppDeployButton"] {display:none!important}
+[data-testid="stMainBlockContainer"],.block-container {width:100%!important;max-width:none!important;padding:0!important;margin:0!important}
+[data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"],[data-testid="stMainBlockContainer"] > div > [data-testid="stVerticalBlock"]{gap:0!important}
+[data-testid="stElementContainer"]:has([data-testid="stHtml"]){display:none!important}
+[data-stale="true"] {opacity:1!important}
